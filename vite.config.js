@@ -3,9 +3,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  base: '/',
+  base: '/bomberman-game/', // GitHub Pages expects repo name prefix in paths
   build: {
-    outDir: 'dist',  // Standard Vite output
+    outDir: 'dist',
     sourcemap: true,
   },
   server: {
