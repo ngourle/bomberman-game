@@ -3,6 +3,9 @@
  * Handles the game loop, entities, and rendering
  */
 
+import { Enemy } from './ai/enemy.js';
+import { PowerUp } from './ai/powerup.js';
+
 // Game constants
 const TILE_SIZE = 32; // Size of each grid tile in pixels
 const GRID_W = 15;   // Grid width (adjustable)
