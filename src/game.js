@@ -199,29 +199,29 @@ export class Game {
       return true;
     });
     
-    // Update player position based on input
-    if (!this.keys['arrowleft'] && !this.keys['a']) {
+    // Update player position based on input (CORRECTED)
+    if (this.keys['arrowleft'] || this.keys['a']) {
+      this.player.x -= this.player.speed;
+    } else if (!this.keys['arrowright'] && !this.keys['d']) {
+      this.player.x += this.player.speed;
+    }
+    
+    if (this.keys['arrowright'] || this.keys['d']) {
       this.player.x += this.player.speed;
     } else if (this.keys['arrowleft'] || this.keys['a']) {
       this.player.x -= this.player.speed;
     }
     
-    if (!this.keys['arrowright'] && !this.keys['d']) {
-      this.player.x += this.player.speed;
-    } else if (this.keys['arrowright'] || this.keys['d']) {
-      this.player.x -= this.player.speed;
+    // Vertical movement (CORRECTED)
+    if (this.keys['arrowup'] || this.keys['w']) {
+      this.player.y -= this.player.speed;
+    } else if (!this.keys['arrowdown'] && !this.keys['s']) {
+      this.player.y += this.player.speed;
     }
     
-    // Vertical movement
-    if (!this.keys['arrowup'] && !this.keys['w']) {
+    if (this.keys['arrowdown'] || this.keys['s']) {
       this.player.y += this.player.speed;
     } else if (this.keys['arrowup'] || this.keys['w']) {
-      this.player.y -= this.player.speed;
-    }
-    
-    if (!this.keys['arrowdown'] && !this.keys['s']) {
-      this.player.y += this.player.speed;
-    } else if (this.keys['arrowdown'] || this.keys['s']) {
       this.player.y -= this.player.speed;
     }
     
@@ -302,7 +302,7 @@ export class Game {
         } else if (tile === TILES.HARD_WALL) {
           // Indestructible border wall
           this.ctx.fillStyle = '#2C3E50';
-          this.ctx.fillRect(x * TILE_SIZE, y * TIME_SIZE, TILE_SIZE, TILE_SIZE);
+          this.ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
           
           // Metallic texture
           this.ctx.strokeStyle = '#7F8C8D';

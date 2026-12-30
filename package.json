@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "test": "vitest run",
+    "test:watch": "vitest watch"
   },
   "repository": {
     "type": "git",
@@ -24,6 +25,7 @@
   },
   "homepage": "https://github.com/ngourle/bomberman-game#readme",
   "devDependencies": {
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^3.1.0"
   }
 }
